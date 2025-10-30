@@ -39,20 +39,6 @@ function Checkout({ cartItems, total, onCheckout, onBackToCart }) {
     }
   };
 
-  if (cartItems.length === 0) {
-    return (
-      <div className="checkout-container">
-        <h2>Checkout</h2>
-        <div className="checkout-empty">
-          <p>Your cart is empty</p>
-          <button className="btn-back" onClick={onBackToCart}>
-            Back to Cart
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   if (receipt) {
     return (
       <div className="receipt-modal">
@@ -99,6 +85,20 @@ function Checkout({ cartItems, total, onCheckout, onBackToCart }) {
             onClick={() => window.location.reload()}
           >
             Continue Shopping
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (cartItems.length === 0) {
+    return (
+      <div className="checkout-container">
+        <h2>Checkout</h2>
+        <div className="checkout-empty">
+          <p>Your cart is empty</p>
+          <button className="btn-back" onClick={onBackToCart}>
+            Back to Cart
           </button>
         </div>
       </div>
